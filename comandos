@@ -1,0 +1,77 @@
+📌 Git & GitHub Cheat Sheet
+
+Esta es una guía rápida de los comandos vistos en el curso **"GIT+GitHub: Todo un sistema de control de versiones de cero"** de Fernando Herrera.
+
+---
+
+## ⚙️ Configuración Inicial
+| Comando | Descripción |
+| :--- | :--- |
+| `git --version` | Muestra la versión instalada de Git. |
+| `git config --global user.name "Tu Nombre"` | Configura tu nombre de usuario. |
+| `git config --global user.email "tu@email.com"` | Configura tu correo electrónico. |
+| `git config --global init.defaultBranch main` | Establece `main` como rama por defecto. |
+| `git config --global core.autocrlf true` | Maneja saltos de línea (recomendado en Windows). |
+| `git config --global -l` | Lista todas las configuraciones actuales. |
+
+## 🚀 Flujo de Trabajo Básico
+| Comando | Descripción |
+| :--- | :--- |
+| `git init` | Inicializa un repositorio en la carpeta actual. |
+| `git status` | Muestra el estado de los archivos (Stage/Untracked). |
+| `git status -sb` | Estado resumido con información de rama. |
+| `git add <archivo>` | Agrega un archivo específico al Stage. |
+| `git add .` | Agrega **todos** los cambios al Stage. |
+| `git commit -m "mensaje"` | Crea un commit con una descripción. |
+| `git commit --amend -m "nuevo"` | Modifica el mensaje del **último** commit. |
+| `git log --oneline` | Historial de commits en una sola línea. |
+| `git diff` | Muestra diferencias entre Working Directory y Stage. |
+
+## 🌿 Ramas (Branches)
+| Comando | Descripción |
+| :--- | :--- |
+| `git branch` | Lista las ramas locales. |
+| `git branch <nombre>` | Crea una nueva rama. |
+| `git checkout <nombre>` | Cambia a la rama especificada. |
+| `git checkout -b <nombre>` | Crea una rama y se mueve a ella de inmediato. |
+| `git merge <nombre>` | Une la rama especificada con la rama actual. |
+| `git branch -d <nombre>` | Borra una rama (usa `-f` para forzar). |
+
+## 📦 Stash y Rebase (Emergencias y Orden)
+| Comando | Descripción |
+| :--- | :--- |
+| `git stash` | Guarda cambios temporales y limpia el Working Directory. |
+| `git stash list` | Lista todos los elementos en el stash. |
+| `git stash pop` | Recupera el último stash y lo elimina de la lista. |
+| `git rebase <rama>` | Aplica tus commits sobre el final de la rama destino. |
+| `git rebase -i HEAD~n` | Rebase interactivo para editar los últimos `n` commits. |
+
+## ☁️ GitHub y Remotos
+| Comando | Descripción |
+| :--- | :--- |
+| `git remote add origin <url>` | Conecta tu repo local con un servidor remoto. |
+| `git push -u origin main` | Sube cambios y establece la rama por defecto. |
+| `git pull` | Descarga y fusiona cambios del remoto al local. |
+| `git clone <url>` | Descarga una copia completa de un repositorio remoto. |
+| `git remote -v` | Verifica las URLs de los remotos configurados. |
+| `git fetch` | Descarga información del remoto sin modificar tu código. |
+
+## 🏷️ Tags (Etiquetas/Versiones)
+| Comando | Descripción |
+| :--- | :--- |
+| `git tag <nombre>` | Crea un tag simple. |
+| `git tag -a <nombre> -m "msg"` | Crea un tag anotado (con autor y fecha). |
+| `git show <nombre-tag>` | Muestra información detallada del tag. |
+| `git push --tags` | Sube todos los tags locales al servidor remoto. |
+
+## 🛠️ Recuperación y Corrección
+| Comando | Descripción |
+| :--- | :--- |
+| `git reset --soft HEAD^` | Deshace el último commit manteniendo los cambios en Stage. |
+| `git reset --hard <hash>` | **¡Cuidado!** Vuelve al commit especificado borrando todo lo demás. |
+| `git checkout -- <archivo>` | Restaura un archivo al estado del último commit. |
+| `git reflog` | Historial de todos los movimientos del HEAD (útil para rescates). |
+
+---
+> [!IMPORTANT]
+> Recuerda que para los alias personalizados (como `git s` o `git lg`), debes configurarlos previamente con `git config --global alias.<nombre> "<comando>"`.
